@@ -41,7 +41,7 @@ const Header = () => {
           ))}
 
           {/* Search */}
-          <div className="hidden lg:flex relative flex items-center">
+          <div className="hidden lg:flex relative items-center">
             <input
               className="bg-gray-800 text-white p-2 rounded-full pl-4 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
               type="search"
