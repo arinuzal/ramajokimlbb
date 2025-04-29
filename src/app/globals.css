@@ -14,7 +14,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #290606;
+    --background: #180c0c;
     --foreground: #ededed;
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { FaGamepad, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { FaEnvelope, FaPhone } from "react-icons/fa6";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -35,40 +36,75 @@ const Footer = () => {
 
   return (
     <footer>
-      <div className="p-10 bg-amber-950 grid grid-cols-3 w-full gap-10">
-        <div className="description">
-          <h1 className="">
+      <div className="p-10 bg-black grid grid-cols-3 w-full gap-10">
+        {/* Company Desciption */}
+        <div className="px-6">
+          <h1 className="text-2xl text-amber-500 font-bold mb-4">
+            RamaJokiMLBB
+          </h1>
+          <h1 className="mb-2">
             RamaJokiMLBB adalah tempat top up games yang aman, murah dan
             terpercaya. Proses cepat 1-3 Detik. Open 24 jam. Payment terlengkap.
             Jika ada kendala silahkan klik logo CS pada kanan bawah di website
             ini.
           </h1>
+          <ul className="flex gap-2">
+            {socialMediaLink.map((socialLink) => (
+              <li key={socialLink.path} className="flex space-x-4">
+                <Link className="rounded-full bg-gray-800 p-2 hover:bg-amber-500 transition-colors" href={socialLink.path} target="_blank" rel="noopener noreferrer">
+                <socialLink.icon size={20}/>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="link">
-          <h1 className="pb-2">Link Cepat</h1>
-          {links.map((link) => (
-            <div key={link.path}>
-              <Link href={link.path}>{link.name}</Link>
-            </div>
-          ))}
+
+        {/* Quick Links */}
+        <div>
+          <h1 className="pb-2 font-bold border-b border-amber-500 mb-4">
+            Link Cepat
+          </h1>
+          <ul className="space-y-2">
+            {links.map((link) => (
+              <li
+                key={link.path}
+                className="hover:text-amber-500 transition-colors"
+              >
+                <span className="text-amber-500 mr-2">{">"}</span>
+                <Link href={link.path}>{link.name}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="socialMedia gap-6">
-          <h1 className="pb-2">Dukungan</h1>
-          {socialMediaLink.map((socialLink) => (
-            <div className="flex gap-2" key={socialLink.path}>
-              <Link href={socialLink.path}>{socialLink.name}</Link>
-              <socialLink.icon size={20} />
-            </div>
-          ))}
+
+        {/* Contact */}
+        <div>
+          <h1 className="pb-2 font-bold border-b border-amber-500 mb-4">
+            Hubungi Kami
+          </h1>
+          <ul className="space-y-2">
+            <li className="flex items-center">
+              <FaPhone className="mr-3 text-amber-500" />
+              <span>+62 895 2928 5488</span>
+            </li>
+            <li className="flex items-center">
+              <FaEnvelope className="mr-3 text-amber-500" />
+              <span>ramajokimlbb@gmail.com</span>
+            </li>
+            <li className="flex items-center">
+              <FaGamepad className="mr-3 text-amber-500" />
+              <span>Online 24/7</span>
+            </li>
+          </ul>
         </div>
-        
       </div>
-        <div className="flex justify-center items-center p-6 md:pt-8 text-center text-gray-500 text-sm">
-          <p>
-            &copy; Copyright {currentYear} - RamaJokiMLBB. Hak cipta
-            dilindungi.
-          </p>
-        </div>
+
+      {/* Copyright */}
+      <div className="border-t-2 border-gray-800 flex justify-center items-center p-6 md:pt-8 text-center bg-black text-gray-500 text-sm">
+        <p>
+          &copy; Copyright {currentYear} - RamaJokiMLBB. Hak cipta dilindungi.
+        </p>
+      </div>
     </footer>
   );
 };
