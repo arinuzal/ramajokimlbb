@@ -39,7 +39,7 @@ const Footer = () => {
       <div className="p-10 bg-black grid grid-cols-3 w-full gap-10">
         {/* Company Desciption */}
         <div className="px-6">
-          <h1 className="text-2xl text-amber-500 font-bold mb-4">
+          <h1 className="text-2xl text-amber-300 font-bold mb-4">
             RamaJokiMLBB
           </h1>
           <h1 className="mb-2">
@@ -51,7 +51,7 @@ const Footer = () => {
           <ul className="flex gap-2">
             {socialMediaLink.map((socialLink) => (
               <li key={socialLink.path} className="flex space-x-4">
-                <Link className="rounded-full bg-gray-800 p-2 hover:bg-amber-500 transition-colors" href={socialLink.path} target="_blank" rel="noopener noreferrer">
+                <Link className="rounded-full bg-gray-800 p-2 hover:bg-amber-300 hover:text-black transition-colors" href={socialLink.path} target="_blank" rel="noopener noreferrer">
                 <socialLink.icon size={20}/>
                 </Link>
               </li>
@@ -61,16 +61,16 @@ const Footer = () => {
 
         {/* Quick Links */}
         <div>
-          <h1 className="pb-2 font-bold border-b border-amber-500 mb-4">
+          <h1 className="pb-2 font-bold border-b border-amber-300 mb-4">
             Link Cepat
           </h1>
           <ul className="space-y-2">
             {links.map((link) => (
               <li
                 key={link.path}
-                className="hover:text-amber-500 transition-colors"
+                className="hover:text-amber-300 transition-colors"
               >
-                <span className="text-amber-500 mr-2">{">"}</span>
+                <span className="text-amber-300 mr-2">{">"}</span>
                 <Link href={link.path}>{link.name}</Link>
               </li>
             ))}
@@ -79,20 +79,20 @@ const Footer = () => {
 
         {/* Contact */}
         <div>
-          <h1 className="pb-2 font-bold border-b border-amber-500 mb-4">
+          <h1 className="pb-2 font-bold border-b border-amber-300 mb-4">
             Hubungi Kami
           </h1>
           <ul className="space-y-2">
             <li className="flex items-center">
-              <FaPhone className="mr-3 text-amber-500" />
-              <span>+62 895 2928 5488</span>
+              <FaPhone className="mr-3 text-amber-300" />
+              <span>+62 895 3921 41031</span>
             </li>
             <li className="flex items-center">
-              <FaEnvelope className="mr-3 text-amber-500" />
+              <FaEnvelope className="mr-3 text-amber-300" />
               <span>ramajokimlbb@gmail.com</span>
             </li>
             <li className="flex items-center">
-              <FaGamepad className="mr-3 text-amber-500" />
+              <FaGamepad className="mr-3 text-amber-300" />
               <span>Online 24/7</span>
             </li>
           </ul>
@@ -100,7 +100,7 @@ const Footer = () => {
       </div>
 
       {/* Copyright */}
-      <div className="border-t-2 border-gray-800 flex justify-center items-center p-6 md:pt-8 text-center bg-black text-gray-500 text-sm">
+      <div className="border-t-2 border-gra y-800 flex justify-center items-center p-6 md:pt-8 text-center bg-black text-gray-500 text-sm">
         <p>
           &copy; Copyright {currentYear} - RamaJokiMLBB. Hak cipta dilindungi.
         </p>

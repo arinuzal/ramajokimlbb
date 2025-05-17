@@ -27,15 +27,19 @@ const page = () => {
     <div>
       <main>
         {/* banner */}
-        <div className="relative flex justify-center items-center rounded-full p-3">
+        <div className="relative flex justify-center items-center p-3">
+          <div className="rounded-4xl relative">
           <Header />
-          <Image
-            src="/images/mainBanner.jpg"
-            alt="banner"
-            width={1100}
-            height={500}
-            className="mainBanner rounded-4xl border"
-          />
+            <Image
+              src="/images/mainBanner.jpg"
+              alt="banner"
+              width={1100}
+              height={500}
+              className="mainBanner rounded-4xl"
+            />
+            {/* Elemen untuk memotong bagian bawah */}
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-56 h-20 bg-black rounded-t-full"></div>
+          </div>
         </div>
 
         <div className="flex justify-between items-center">
@@ -46,7 +50,7 @@ const page = () => {
               <p>Isi disini sadsadsadasdsaaaaaaaaaaaaaaaaaaaaa</p>
             </div>
             <div className="p-4">
-              <button className="cursor-pointer font-bold hover:bg-amber-300 transition-all bg-amber-500 px-3 py-2 rounded-full text-black">
+              <button className="cursor-pointer font-bold hover:bg-amber-300 hover:text-black transition-all border-3 border-amber-300 bg-black px-3 py-2 rounded-full text-white">
                 Order Joki
               </button>
             </div>
@@ -54,7 +58,7 @@ const page = () => {
               {socialMediaLink.map((socialLink) => (
                 <li key={socialLink.path} className="flex space-x-4">
                   <Link
-                    className="rounded-full bg-gray-800 p-2 hover:bg-amber-500 transition-colors"
+                    className="rounded-full bg-gray-800 p-2 hover:bg-amber-300 hover:text-black transition-colors"
                     href={socialLink.path}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -75,7 +79,7 @@ const page = () => {
 
           {/* Card */}
           <div className="gap-20 p-16">
-            <Link href="/" className="rounded">
+            <Link href="/" className="relative rounded">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
@@ -83,8 +87,11 @@ const page = () => {
                 height={500}
                 className="rounded-4xl mt-2"
               />
+              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+                Joki Eceran
+              </p>
             </Link>
-            <Link href="/" className="rounded">
+            <Link href="/" className="rounded relative">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
@@ -92,8 +99,11 @@ const page = () => {
                 height={500}
                 className="rounded-4xl mt-8"
               />
+              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+                Joki Paketan
+              </p>
             </Link>
-            <Link href="/" className="rounded">
+            <Link href="/" className="rounded relative">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
@@ -101,13 +111,16 @@ const page = () => {
                 height={500}
                 className="rounded-4xl mt-8"
               />
+              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+                Joki Gendong
+              </p>
             </Link>
           </div>
         </div>
 
         {/* banner */}
         <div className="relative flex justify-center items-center p-14">
-          <div className="absolute top-4 bg-black px-8 py-2 rounded-4xl border border-amber-300">
+          <div className="absolute top-4 bg-black px-8 py-2 rounded-4xl ring-3 ring-amber-300">
             <h1 className="font-bold text-7xl">RamaJokiMLBB</h1>
           </div>
           <Image
@@ -115,7 +128,7 @@ const page = () => {
             alt="banner"
             width={1100}
             height={500}
-            className="footerBanner rounded-4xl border border-amber-300"
+            className="footerBanner rounded-4xl border-3 border-amber-300"
           />
         </div>
       </main>

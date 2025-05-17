@@ -21,15 +21,15 @@ const Header = () => {
   return (
     <header>
       <nav>
-        <div className="flex justify-center items-center gap-4 absolute left-12 top-12 px-7 py-4 rounded-4xl bg-white text-black font-bold text-2xl">
+        <div className="flex justify-center items-center gap-4 absolute left-12 top-12 px-7 py-4 rounded-4xl border-3 border-amber-300 bg-black text-white font-bold text-2xl">
           Menu
           {/* Menu Button */}
-          <div className="flex items-center bg-amber-500 rounded-full px-7 py-2">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <div className="flex items-center bg-amber-300 rounded-full px-7 py-2">
+            <button className="cursor-pointer" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? (
-                <FaTimes className="h-6 w-6" />
+                <FaTimes className="h-6 w-6 text-black hover:scale-125 transition-all" />
               ) : (
-                <FaBars className="h-6 w-6" />
+                <FaBars className="h-6 w-6 text-black hover:scale-125 transition-all" />
               )}
             </button>
           </div>
@@ -50,8 +50,8 @@ const Header = () => {
         {/* Search */}
         <div className="absolute right-12 top-12 hidden lg:flex items-center">
           <input
-            className="bg-white text-black p-3 rounded-full pl-4 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-            type="search"
+            className="border-3 border-amber-300 bg-black text-white p-3 rounded-full pl-4 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+            type="text"
             placeholder="Cari game..."
           ></input>
           <FaSearch className="absolute right-4 top-4 text-gray-400" />
