@@ -24,7 +24,8 @@ html {
 }
 
 body {
-  background: var(--background);
+  /* background: var(--background); */
+  background-color: black;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -39,3 +40,4 @@ body {
   max-height: 400px;
   min-width: 100%;
 }
+

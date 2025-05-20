@@ -39,21 +39,25 @@ const page = () => {
             />
             {/* Elemen untuk memotong bagian bawah */}
             <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-56 h-20 bg-black rounded-t-full"></div>
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-amber-300 rounded-full w-44 h-44"></div>
           </div>
         </div>
 
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center p-16">
           {/* Article */}
           <section>
             <div className="p-4 space-y-3">
-              <h1 className="font-bold text-5xl">Judul sadfgsakdhsa</h1>
-              <p>Isi disini sadsadsadasdsaaaaaaaaaaaaaaaaaaaaa</p>
+              <h1 className="font-bold text-5xl text-amber-300">RamaJokiMLBB</h1>
+              <p className="text-lg text-gray-300">Layanan joki Mobile Legends profesional dengan harga terjangkau.
+                Tingkatkan rankmu sekarang juga!</p>
             </div>
             <div className="p-4">
-              <button className="cursor-pointer font-bold hover:bg-amber-300 hover:text-black transition-all border-3 border-amber-300 bg-black px-3 py-2 rounded-full text-white">
+              <button className="cursor-pointer font-bold hover:bg-amber-300 hover:text-black transition-all border-3 border-amber-300 bg-black px-6 py-2 rounded-full text-white">
                 Order Joki
               </button>
             </div>
+
+            <h1 className="text-xl font-bold text-gray-300 p-4">Hubungi Kami:</h1>
             <ul className="flex gap-2 p-4">
               {socialMediaLink.map((socialLink) => (
                 <li key={socialLink.path} className="flex space-x-4">
@@ -63,65 +67,65 @@ const page = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <socialLink.icon size={20} />
+                    <socialLink.icon size={25} />
                   </Link>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section>
+          {/* <section>
             <div className="p-4 space-y-3">
               <h1 className="font-bold text-2xl">Judul sadfgsakdhsa</h1>
               <p>Isi disini sadsadsadasdsaaaaaaaaaaaaaaaaaaaaa</p>
             </div>
-          </section>
+          </section> */}
 
           {/* Card */}
-          <div className="gap-20 p-16">
+          <section className="w-1/2 grid md:grid-cols-2 grid-cols-1 gap-6">
             <Link href="/" className="relative rounded">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
-                width={450}
-                height={500}
-                className="rounded-4xl mt-2"
+                width={400}
+                height={300}
+                className="rounded-4xl"
               />
-              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
                 Joki Eceran
-              </p>
+              </p> */}
             </Link>
             <Link href="/" className="rounded relative">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
-                width={450}
-                height={500}
-                className="rounded-4xl mt-8"
+                width={400}
+                height={300}
+                className="rounded-4xl"
               />
-              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
                 Joki Paketan
-              </p>
+              </p> */}
             </Link>
-            <Link href="/" className="rounded relative">
+            <Link href="/" className="w-full rounded relative md:col-span-2">
               <Image
                 src="/images/banner.jpg"
                 alt="banner"
-                width={450}
-                height={500}
-                className="rounded-4xl mt-8"
+                width={800}
+                height={300}
+                className="rounded-4xl w-full h-48"
               />
-              <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
+              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
                 Joki Gendong
-              </p>
+              </p> */}
             </Link>
-          </div>
+          </section>
         </div>
 
         {/* banner */}
         <div className="relative flex justify-center items-center p-14">
-          <div className="absolute top-4 bg-black px-8 py-2 rounded-4xl ring-3 ring-amber-300">
-            <h1 className="font-bold text-7xl">RamaJokiMLBB</h1>
+          <div className="absolute md:top-4 top-8 bg-black px-8 py-2 rounded-4xl border-3 border-amber-300">
+            <h1 className="font-bold md:text-7xl text-3xl">RamaJokiMLBB</h1>
           </div>
           <Image
             src="/images/footerBanner.jpg"
