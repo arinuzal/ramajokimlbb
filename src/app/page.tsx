@@ -29,7 +29,7 @@ const page = () => {
         {/* banner */}
         <div className="relative flex justify-center items-center p-3">
           <div className="rounded-4xl relative">
-          <Header />
+            <Header />
             <Image
               src="/images/mainBanner.jpg"
               alt="banner"
@@ -47,9 +47,13 @@ const page = () => {
           {/* Article */}
           <section>
             <div className="p-4 space-y-3">
-              <h1 className="font-bold text-5xl text-amber-300">RamaJokiMLBB</h1>
-              <p className="text-lg text-gray-300">Layanan joki Mobile Legends profesional dengan harga terjangkau.
-                Tingkatkan rankmu sekarang juga!</p>
+              <h1 className="font-bold text-5xl text-amber-300">
+                RamaJokiMLBB
+              </h1>
+              <p className="text-lg text-gray-300">
+                Layanan joki Mobile Legends profesional dengan harga terjangkau.
+                Tingkatkan rankmu sekarang juga!
+              </p>
             </div>
             <div className="p-4">
               <button className="cursor-pointer font-bold hover:bg-amber-300 hover:text-black transition-all border-3 border-amber-300 bg-black px-6 py-2 rounded-full text-white">
@@ -57,7 +61,9 @@ const page = () => {
               </button>
             </div>
 
-            <h1 className="text-xl font-bold text-gray-300 p-4">Hubungi Kami:</h1>
+            <h1 className="text-xl font-bold text-gray-300 p-4">
+              Hubungi Kami:
+            </h1>
             <ul className="flex gap-2 p-4">
               {socialMediaLink.map((socialLink) => (
                 <li key={socialLink.path} className="flex space-x-4">
@@ -122,6 +128,40 @@ const page = () => {
           </section>
         </div>
 
+        {/* Why Choose Us*/}
+        <div className="flex justify-center items-center p-14 flex-col gap-7 bg-gray-800">
+          <h1 className="text-5xl font-bold text-amber-300">
+            Mengapa Order di Kami?
+          </h1>
+          <p className="text-xl text-gray-300">
+            Keunggulan layanan kami yang membuat klien selalu puas dan kembali
+            lagi
+          </p>
+          <div className="grid grid-cols-3 gap-16">
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+          </div>
+        </div>
+
+        {/* Client Testimonials */}
+        <div className="flex justify-center items-center p-14 flex-col gap-7">
+          <h1 className="text-5xl font-bold text-amber-300">
+            Testimoni Klien?
+          </h1>
+          <p className="text-xl text-gray-300">
+            Apa kata mereka tentang pengalaman bekerja dengan kami.
+          </p>
+          <div className="flex justify-center items-center gap-16">
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+            <div className="mt-8 w-72 h-36 bg-gray-300 rounded-xl"></div>
+          </div>
+        </div>
+
         {/* banner */}
         <div className="relative flex justify-center items-center p-14">
           <div className="absolute md:top-4 top-8 bg-black px-8 py-2 rounded-4xl border-3 border-amber-300">
@@ -134,6 +174,16 @@ const page = () => {
             height={500}
             className="footerBanner rounded-4xl border-3 border-amber-300"
           />
+        </div>
+
+        {/* Frequently Asked Questions */}
+        <div className="flex justify-center items-center p-14 flex-col gap-7">
+          <h1 className="text-5xl font-bold text-amber-300">
+            Pertanyaan yang Sering Diajukan
+          </h1>
+          <p className="text-xl text-gray-300">
+            Kami tahu bahwa Anda mungkin memiliki pertanyaan...
+          </p>
         </div>
       </main>
       <Footer />
