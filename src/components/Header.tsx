@@ -21,7 +21,7 @@ const Header = () => {
   return (
     <header>
       <nav>
-        <div className="flex justify-center items-center gap-4 absolute left-12 top-12 px-7 py-4 rounded-4xl border-3 border-amber-300 bg-black text-white font-bold text-2xl">
+        <div className="z-50 flex justify-center items-center gap-4 absolute left-12 top-12 px-7 py-4 rounded-4xl border-3 border-amber-300 bg-black text-white font-bold text-2xl">
           Menu
           {/* Menu Button */}
           <div className="flex items-center bg-amber-300 rounded-full px-7 py-2">
@@ -35,9 +35,9 @@ const Header = () => {
           </div>
           {/*  Navigation */}
           {isMenuOpen && (
-            <div className="space-y-5 p-4">
+            <div className="space-x-8 flex justify-center items-center w-xl">
               {navItems.map((item) => (
-                <div key={item.path} className="items-center">
+                <div key={item.path} className="">
                   <Link className="relative group px-2 py-2" href={item.path}>
                     {item.name}
                     <span className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-indigo-500 to-amber-500 w-0 group-hover:w-full transition-all duration-300 rounded-full"></span>
@@ -48,7 +48,7 @@ const Header = () => {
           )}
         </div>
         {/* Search */}
-        <div className="absolute right-12 top-12 hidden lg:flex items-center">
+        <div className="z-50 absolute right-12 top-12 hidden lg:flex items-center">
           <input
             className="border-3 border-amber-300 bg-black text-white p-3 rounded-full pl-4 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
             type="text"
