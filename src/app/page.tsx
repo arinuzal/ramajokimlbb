@@ -149,7 +149,7 @@ const Page = () => {
     <div>
       <main>
         {/* Hero Banner */}
-        <div className="relative flex justify-center items-center p-3 sm:p-6 mb-8">
+        <section className="relative flex justify-center items-center p-3 sm:p-6 mb-8">
           <div className="relative w-full max-w-8xl">
             <Header />
             <div className="relative">
@@ -165,117 +165,135 @@ const Page = () => {
 
                 {/* Custom clip path untuk potongan melengkung */}
                 <div
-                  className="absolute -bottom-4 sm:-bottom-6 md:-bottom-1 left-1/2 transform -translate-x-1/2 w-52 h-16 sm:h-20 md:h-24 bg-black"
+                  className="absolute -bottom-4 sm:-bottom-6 md:-bottom-6 left-1/2 transform -translate-x-1/2 w-56 h-16 sm:h-20 md:h-32 bg-black"
                   style={{
                     clipPath: "ellipse(50% 100% at 50% 100%)",
+                    borderBottomLeftRadius: "40px",
+                    borderBottomRightRadius: "40px",
                   }}
                 ></div>
               </div>
 
               {/* Lingkaran dekoratif */}
-              <div className="absolute bottom-4 sm:-bottom-6 md:-bottom-12 left-1/2 transform -translate-x-1/2">
-                {/* Outer ring */}
-                <div className="relative">
-                  <div className="bg-amber-300 rounded-full w-16 sm:w-20 md:w-24 lg:w-28 h-16 sm:h-20 md:h-24 lg:h-28 shadow-lg border-2 border-amber-400"></div>
-
-                  {/* Inner circle */}
-                  <div className="absolute top-2 left-2 right-2 bottom-2 bg-amber-400 rounded-full"></div>
-
-                  {/* Center dot */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2 sm:w-3 md:w-4 h-2 sm:h-3 md:h-4 bg-amber-200 rounded-full"></div>
+              <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                <div className="relative animate-bounce">
+                  <div className="bg-amber-400 rounded-full w-24 h-24 shadow-lg border-4 border-amber-500"></div>
+                  <div className="absolute inset-4 bg-amber-500 rounded-full"></div>
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-amber-300 rounded-full"></div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="flex justify-between items-center p-16">
-          {/* Article */}
-          <section>
-            <div className="p-4 space-y-3">
-              <h1 className="font-bold text-5xl text-amber-300">
-                RamaJokiMLBB
-              </h1>
-              <p className="text-lg text-gray-300">
-                Layanan joki Mobile Legends profesional dengan harga terjangkau.
-                Tingkatkan rankmu sekarang juga!
-              </p>
+        {/* Main Content */}
+        <section className="relative z-10 mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-2 gap-12">
+            {/* Left Column - Text Content */}
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-amber-400 leading-tight">
+                  RamaJokiMLBB
+                </h1>
+                <p className="text-lg text-gray-300 leading-relaxed">
+                  Layanan joki Mobile Legends profesional dengan harga
+                  terjangkau. Tingkatkan rankmu sekarang juga!
+                </p>
+              </div>
+
+              <div>
+                <Link
+                  href="https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20joki%20mlbb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-bold hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 border-2 border-amber-400 bg-transparent px-8 py-3 rounded-full text-amber-400 text-lg"
+                >
+                  Order Joki Sekarang
+                </Link>
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="text-xl font-bold text-gray-300">
+                  Hubungi Kami:
+                </h2>
+                <div className="flex gap-4">
+                  {socialMediaLink.map((socialLink) => (
+                    <Link
+                      key={socialLink.path}
+                      href={socialLink.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-gray-800 p-3 hover:bg-amber-400 hover:text-gray-900 transition-colors duration-300"
+                      aria-label={socialLink.name}
+                    >
+                      <socialLink.icon size={24} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="p-4">
-              <button className="cursor-pointer font-bold hover:bg-amber-300 hover:text-black transition-all border-3 border-amber-300 bg-black px-6 py-2 rounded-full text-white">
-                Order Joki
-              </button>
+
+            {/* Right Column - Cards */}
+            <div className="grid grid-cols-2 gap-4">
+              <Link
+                href="/joki-eceran"
+                className="group relative rounded-xl overflow-hidden aspect-square"
+              >
+                <Image
+                  src="/images/banner.jpg"
+                  alt="Joki Eceran"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+                  <span className="text-amber-400 font-bold text-xl md:text-2xl">
+                    Joki Eceran
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/joki-paketan"
+                className="group relative rounded-xl overflow-hidden aspect-square"
+              >
+                <Image
+                  src="/images/banner.jpg"
+                  alt="Joki Paketan"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+                  <span className="text-amber-400 font-bold text-xl md:text-2xl">
+                    Joki Paketan
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/joki-gendong"
+                className="group relative rounded-xl overflow-hidden col-span-2 aspect-[2/1]"
+              >
+                <Image
+                  src="/images/banner.jpg"
+                  alt="Joki Gendong"
+                  width={800}
+                  height={400}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+                  <span className="text-amber-400 font-bold text-2xl md:text-3xl">
+                    Joki Gendong
+                  </span>
+                </div>
+              </Link>
             </div>
+          </div>
+        </section>
 
-            <h1 className="text-xl font-bold text-gray-300 p-4">
-              Hubungi Kami:
-            </h1>
-            <ul className="flex gap-2 p-4">
-              {socialMediaLink.map((socialLink) => (
-                <li key={socialLink.path} className="flex space-x-4">
-                  <Link
-                    className="rounded-full bg-gray-800 p-2 hover:bg-amber-300 hover:text-black transition-colors"
-                    href={socialLink.path}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <socialLink.icon size={25} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* <section>
-            <div className="p-4 space-y-3">
-              <h1 className="font-bold text-2xl">Judul sadfgsakdhsa</h1>
-              <p>Isi disini sadsadsadasdsaaaaaaaaaaaaaaaaaaaaa</p>
-            </div>
-          </section> */}
-
-          {/* Card */}
-          <section className="w-1/2 grid md:grid-cols-2 grid-cols-1 gap-6">
-            <Link href="/" className="relative rounded">
-              <Image
-                src="/images/banner.jpg"
-                alt="banner"
-                width={400}
-                height={300}
-                className="rounded-4xl"
-              />
-              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
-                Joki Eceran
-              </p> */}
-            </Link>
-            <Link href="/" className="rounded relative">
-              <Image
-                src="/images/banner.jpg"
-                alt="banner"
-                width={400}
-                height={300}
-                className="rounded-4xl"
-              />
-              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
-                Joki Paketan
-              </p> */}
-            </Link>
-            <Link href="/" className="w-full rounded relative md:col-span-2">
-              <Image
-                src="/images/banner.jpg"
-                alt="banner"
-                width={800}
-                height={300}
-                className="rounded-4xl w-full h-48"
-              />
-              {/* <p className="absolute top-30 left-30 text-amber-300 font-bold text-4xl">
-                Joki Gendong
-              </p> */}
-            </Link>
-          </section>
-        </div>
-
-        {/* Why Choose Us */}
-        <div className="bg-gray-900 py-12 sm:py-16 lg:py-20">
+        {/* Why Choose Us Section*/}
+        <section className="bg-gray-900 py-12 sm:py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 lg:mb-16">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-300 mb-4">
@@ -308,10 +326,10 @@ const Page = () => {
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Client Testimonials */}
-        <div className="py-12 sm:py-16 lg:py-20">
+        {/* Client Testimonials Section */}
+        <section className="py-12 sm:py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 lg:mb-16">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-300 mb-4">
@@ -357,10 +375,10 @@ const Page = () => {
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* banner */}
-        <div className="relative flex justify-center items-center p-14">
+        {/* Banner Section */}
+        <section className="relative flex justify-center items-center p-14">
           <div className="absolute md:top-4 top-8 bg-black px-8 py-2 rounded-4xl border-3 border-amber-300">
             <h1 className="font-bold md:text-7xl text-3xl">RamaJokiMLBB</h1>
           </div>
@@ -371,10 +389,10 @@ const Page = () => {
             height={500}
             className="footerBanner rounded-4xl border-3 border-amber-300"
           />
-        </div>
+        </section>
 
         {/* FAQ Section */}
-        <div className="py-12 sm:py-16 lg:py-20 bg-gray-900">
+        <section className="py-12 sm:py-16 lg:py-20 bg-gray-900">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 lg:mb-16">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-300 mb-4">
@@ -442,7 +460,7 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
     </div>
