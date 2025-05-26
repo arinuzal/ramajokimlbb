@@ -29,7 +29,7 @@ const Footer = () => {
     },
     {
       name: "Instagram",
-      path: "https://www.instagram.com/arnzlrd",
+      path: "https://www.instagram.com/ramajokimlbb",
       icon: FaInstagram,
     },
   ];
@@ -43,10 +43,8 @@ const Footer = () => {
             RamaJokiMLBB
           </h1>
           <h1 className="mb-2">
-            RamaJokiMLBB adalah tempat top up games yang aman, murah dan
-            terpercaya. Proses cepat 1-3 Detik. Open 24 jam. Payment terlengkap.
-            Jika ada kendala silahkan klik logo CS pada kanan bawah di website
-            ini.
+            RamaJokiMLBB adalah tempat joki mlbb yang aman, murah dan
+            terpercaya. Proses cepat.
           </h1>
           <ul className="flex gap-2">
             {socialMediaLink.map((socialLink) => (

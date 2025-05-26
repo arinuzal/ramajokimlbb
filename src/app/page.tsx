@@ -70,7 +70,7 @@ const Page = () => {
     {
       icon: FaUsers,
       title: "Trusted Service",
-      description: "Sudah dipercaya ribuan customer di seluruh Indonesia",
+      description: "Sudah dipercaya ratusan customer di seluruh Indonesia",
     },
   ];
 
@@ -102,22 +102,17 @@ const Page = () => {
     {
       question: "Berapa lama waktu pengerjaan joki?",
       answer:
-        "Waktu pengerjaan bervariasi tergantung rank awal dan target. Umumnya 1-3 hari untuk naik 1-2 tier. Untuk rank tinggi seperti Mythic, bisa memakan waktu 3-7 hari.",
+        "Waktu pengerjaan bervariasi tergantung rank awal dan target.",
     },
     {
       question: "Apakah akun saya aman?",
       answer:
-        "100% aman! Kami menggunakan VPN dan bermain secara natural tanpa cheat/script. Tidak ada riwayat akun customer yang kena banned selama 5+ tahun beroperasi.",
+        "100% aman! Kami bermain secara natural tanpa cheat/script. Tidak ada riwayat akun customer yang kena banned selama 2+ tahun beroperasi.",
     },
     {
       question: "Bagaimana cara pembayaran?",
       answer:
         "Kami menerima pembayaran melalui transfer bank, e-wallet (OVO, DANA, GoPay), dan pulsa. Pembayaran 50% di muka, sisanya setelah target tercapai.",
-    },
-    {
-      question: "Apakah ada garansi jika rank turun?",
-      answer:
-        "Ya! Kami memberikan garansi 7 hari. Jika dalam 7 hari rank turun karena sistem, kami akan menaikkan kembali secara GRATIS.",
     },
     {
       question: "Bisakah saya memantau progress joki?",
@@ -127,17 +122,17 @@ const Page = () => {
     {
       question: "Apakah joki dilakukan 24 jam?",
       answer:
-        "Tidak. Kami bermain secara natural 8-12 jam per hari untuk menghindari deteksi sistem. Joki biasanya dilakukan pada jam 19:00-03:00 WIB.",
+        "Ya. Kami bermain sampai target tercapai.",
     },
     {
       question: "Minimal rank berapa untuk bisa joki?",
       answer:
-        "Kami menerima joki mulai dari rank Warrior hingga Mythical Glory. Tidak ada batasan rank minimal, yang penting akun sudah level 8 ke atas.",
+        "Kami menerima joki mulai dari rank Warrior hingga Mythical Glory. Tidak ada batasan rank minimal.",
     },
     {
       question: "Bagaimana jika akun saya sudah punya skin mahal?",
       answer:
-        "Tidak masalah! Justru kami lebih hati-hati dengan akun yang memiliki aset berharga. Akun dengan skin legend/mythic akan ditangani oleh joki senior kami.",
+        "Tidak masalah! Justru kami lebih hati-hati dengan akun yang memiliki aset berharga. Akun dengan skin mahal akan ditangani oleh joki profesional kami.",
     },
   ];
 
@@ -187,12 +182,12 @@ const Page = () => {
         </section>
 
         {/* Main Content */}
-        <section className="relative z-10 mt-20">
+        <section id="priceJockey" className="relative z-10 mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-2 gap-12">
             {/* Left Column - Text Content */}
             <div className="space-y-8">
               <div className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-amber-400 leading-tight">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-amber-300 leading-tight">
                   RamaJokiMLBB
                 </h1>
                 <p className="text-lg text-gray-300 leading-relaxed">
@@ -206,7 +201,7 @@ const Page = () => {
                   href="https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20joki%20mlbb"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block font-bold hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 border-2 border-amber-400 bg-transparent px-8 py-3 rounded-full text-amber-400 text-lg"
+                  className="inline-block font-bold hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 border-2 border-amber-400 bg-transparent px-8 py-3 rounded-full text-amber-300 text-lg"
                 >
                   Order Joki Sekarang
                 </Link>
@@ -223,7 +218,7 @@ const Page = () => {
                       href={socialLink.path}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full bg-gray-800 p-3 hover:bg-amber-400 hover:text-gray-900 transition-colors duration-300"
+                      className="rounded-full bg-gray-800 p-3 hover:bg-amber-300 hover:text-gray-900 transition-colors duration-300"
                       aria-label={socialLink.name}
                     >
                       <socialLink.icon size={24} />
@@ -237,17 +232,17 @@ const Page = () => {
             <div className="grid grid-cols-2 gap-4">
               <Link
                 href="/joki-eceran"
-                className="group relative rounded-xl overflow-hidden aspect-square"
+                className="group relative rounded-xl overflow-hidden aspect-square hover:scale-105 hover:border-2 border-amber-300 transition-transform"
               >
                 <Image
                   src="/images/banner.jpg"
                   alt="Joki Eceran"
                   width={400}
                   height={400}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover "
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
-                  <span className="text-amber-400 font-bold text-xl md:text-2xl">
+                  <span className="text-amber-300 font-bold text-xl md:text-2xl">
                     Joki Eceran
                   </span>
                 </div>
@@ -255,17 +250,17 @@ const Page = () => {
 
               <Link
                 href="/joki-paketan"
-                className="group relative rounded-xl overflow-hidden aspect-square"
+                className="group relative rounded-xl overflow-hidden aspect-square hover:scale-105 hover:border-2 border-amber-300 transition-transform"
               >
                 <Image
                   src="/images/banner.jpg"
                   alt="Joki Paketan"
                   width={400}
                   height={400}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
-                  <span className="text-amber-400 font-bold text-xl md:text-2xl">
+                  <span className="text-amber-300 font-bold text-xl md:text-2xl">
                     Joki Paketan
                   </span>
                 </div>
@@ -273,17 +268,17 @@ const Page = () => {
 
               <Link
                 href="/joki-gendong"
-                className="group relative rounded-xl overflow-hidden col-span-2 aspect-[2/1]"
+                className="group relative rounded-xl overflow-hidden col-span-2 aspect-[2/1] hover:scale-105 hover:border-2 border-amber-300 transition-transform"
               >
                 <Image
                   src="/images/banner.jpg"
                   alt="Joki Gendong"
                   width={800}
                   height={400}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
-                  <span className="text-amber-400 font-bold text-2xl md:text-3xl">
+                  <span className="text-amber-300 font-bold text-2xl md:text-3xl">
                     Joki Gendong
                   </span>
                 </div>
