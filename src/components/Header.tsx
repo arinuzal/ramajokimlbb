@@ -1,63 +1,126 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { FaBars, FaSearch, FaTimes } from "react-icons/fa";
+import { useState, useEffect } from "react";
+import { FaBars, FaSearch, FaTimes, FaGamepad } from "react-icons/fa";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   interface navItem {
     name: string;
     path: string;
   }
+  
   const navItems: navItem[] = [
     { name: "Beranda", path: "/" },
     { name: "Paket Joki", path: "#priceJockey" },
     { name: "Masuk", path: "/login" },
-    { name: "Daftar", path: "/register" },
   ];
 
   return (
-    <header>
-      <nav>
-        <div className="z-50 flex justify-center items-center gap-4 absolute left-12 top-12 px-7 py-4 rounded-4xl border-3 border-amber-300 bg-black text-white font-bold text-2xl">
-          Menu
-          {/* Menu Button */}
-          <div className="flex items-center bg-amber-300 rounded-full px-7 py-2">
-            <button className="cursor-pointer" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? (
-                <FaTimes className="h-6 w-6 text-black hover:scale-125 transition-all" />
-              ) : (
-                <FaBars className="h-6 w-6 text-black hover:scale-125 transition-all" />
-              )}
-            </button>
-          </div>
-          {/*  Navigation */}
-          {isMenuOpen && (
-            <div className="space-x-8 flex justify-center items-center w-xl">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <nav className={`transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-black/95 backdrop-blur-md border-b border-amber-400/20' 
+          : 'bg-transparent'
+      }`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <div className="flex items-center space-x-3">
+              <div className="bg-gradient-to-br from-amber-400 to-amber-600 p-2 rounded-xl shadow-lg">
+                <FaGamepad className="text-black text-2xl" />
+              </div>
+              <div className="text-white">
+                <span className="text-2xl font-bold">Rama</span>
+                <span className="text-amber-300 text-2xl font-bold">Joki</span>
+                <span className="text-2xl font-bold">MLBB</span>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-8">
               {navItems.map((item) => (
-                <div key={item.path} className="">
-                  <Link className="relative group px-2 py-2" href={item.path}>
-                    {item.name}
-                    <span className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-indigo-500 to-amber-500 w-0 group-hover:w-full transition-all duration-300 rounded-full"></span>
-                  </Link>
-                </div>
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="relative group text-white hover:text-amber-300 transition-colors duration-300 font-medium"
+                >
+                  {item.name}
+                  <span className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-amber-400 to-amber-600 w-0 group-hover:w-full transition-all duration-300 rounded-full"></span>
+                </Link>
               ))}
             </div>
+
+            {/* Search Bar */}
+            <div className="hidden lg:flex items-center">
+              <div className="relative">
+                <input
+                  className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
+                  type="text"
+                  placeholder="Cari layanan..."
+                />
+                <FaSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-amber-300 transition-colors cursor-pointer" />
+              </div>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="bg-gradient-to-br from-amber-400 to-amber-600 p-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
+                {isMenuOpen ? (
+                  <FaTimes className="h-5 w-5 text-black" />
+                ) : (
+                  <FaBars className="h-5 w-5 text-black" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-amber-400/20">
+              <div className="px-4 py-6 space-y-4">
+                {/* Mobile Search */}
+                <div className="relative mb-6">
+                  <input
+                    className="w-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-3 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
+                    type="text"
+                    placeholder="Cari layanan..."
+                  />
+                  <FaSearch className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                </div>
+
+                {/* Mobile Navigation Links */}
+                {navItems.map((item) => (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    className="block text-white hover:text-amber-300 transition-colors duration-300 font-medium py-3 px-4 rounded-lg hover:bg-gray-800/30"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
           )}
-        </div>
-        {/* Search */}
-        <div className="z-50 absolute right-12 top-12 hidden lg:flex items-center">
-          <input
-            className="border-3 border-amber-300 bg-black text-white p-3 rounded-full pl-4 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-            type="text"
-            placeholder="Cari game..."
-          ></input>
-          <FaSearch className="absolute right-4 top-4 text-gray-400" />
         </div>
       </nav>
     </header>
   );
 };
+
 export default Header;
