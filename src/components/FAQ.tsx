@@ -1,0 +1,93 @@
+"use client"
+
+import { faqData } from "@/utils/constant";
+import Link from "next/link";
+import { useState } from "react";
+import {
+  FaArrowRight,
+  FaChevronDown,
+  FaChevronUp,
+  FaWhatsapp,
+} from "react-icons/fa";
+
+const FAQ = () => {
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+
+    const toggleFAQ = (index: number) => {
+    setOpenFAQ(openFAQ === index ? null : index);
+  };
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-16 lg:mb-20">
+        <div className="inline-block px-4 py-2 bg-amber-400/20 backdrop-blur-sm rounded-full border border-amber-400/30 mb-6">
+          <span className="text-amber-300 font-semibold text-sm">❓ FAQ</span>
+        </div>
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+          Pertanyaan <span className="text-amber-300">Umum</span>
+        </h2>
+        <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+          Kami tahu bahwa Anda mungkin memiliki pertanyaan sebelum menggunakan
+          layanan kami
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {faqData.map((faq, index) => (
+          <div
+            key={index}
+            className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-700/50 hover:border-amber-400/30 transition-all duration-300 overflow-hidden"
+          >
+            <button
+              onClick={() => toggleFAQ(index)}
+              className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-700/20 transition-colors duration-300"
+            >
+              <h3 className="text-xl font-semibold text-white pr-4">
+                {faq.question}
+              </h3>
+              <div className="flex-shrink-0 bg-amber-400/20 p-2 rounded-full">
+                {openFAQ === index ? (
+                  <FaChevronUp className="text-amber-300 text-lg" />
+                ) : (
+                  <FaChevronDown className="text-amber-300 text-lg" />
+                )}
+              </div>
+            </button>
+
+            {openFAQ === index && (
+              <div className="px-8 pb-6 border-t border-gray-700/50">
+                <div className="pt-6">
+                  <p className="text-gray-300 text-lg leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Contact CTA */}
+      <div className="mt-16 text-center">
+        <div className="bg-gradient-to-br from-amber-400/10 to-amber-600/10 backdrop-blur-sm p-8 lg:p-12 rounded-2xl border border-amber-400/20">
+          <h3 className="text-2xl lg:text-3xl font-bold text-amber-300 mb-4">
+            Masih ada pertanyaan lain?
+          </h3>
+          <p className="text-gray-300 text-lg lg:text-xl mb-8 max-w-2xl mx-auto">
+            Tim customer service kami siap membantu Anda 24/7 melalui WhatsApp
+          </p>
+          <Link
+            href="https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20tanya%20tentang%20joki%20mlbb"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+          >
+            <FaWhatsapp className="text-xl" />
+            Hubungi Kami
+            <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+export default FAQ;

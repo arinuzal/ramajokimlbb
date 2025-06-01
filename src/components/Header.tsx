@@ -24,7 +24,7 @@ const Header = () => {
   const navItems: navItem[] = [
     { name: "Beranda", path: "/" },
     { name: "Paket Joki", path: "#priceJockey" },
-    { name: "Masuk", path: "/login" },
+    { name: "Masuk", path: "/sign-in" },
   ];
 
   return (

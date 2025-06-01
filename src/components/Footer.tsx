@@ -13,8 +13,7 @@ const Footer = () => {
   const links: link[] = [
     { name: "Beranda", path: "/" },
     { name: "Paket Joki", path: "/priceJockey" },
-    { name: "Login", path: "/login" },
-    { name: "Daftar", path: "/register" },
+    { name: "Login", path: "/sign-in" },
   ];
 
   const socialMediaLink = [

@@ -24,6 +24,16 @@ const handler = NextAuth({
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: "/sign-in",
+    signOut: "/",
+    error: "/sign-in?error=true",
+  },
+  callbacks: {
+    async redirect({ baseUrl }) {
+      return `${baseUrl}/dashboard`
+    },
+  },
 })
 
 export { handler as GET, handler as POST }
