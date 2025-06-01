@@ -1,4 +1,4 @@
-import { FaClock, FaGamepad, FaInstagram, FaStar, FaTiktok, FaTrophy, FaUsers, FaWhatsapp } from "react-icons/fa";
+import { FaClock, FaDiscord, FaFacebook, FaGamepad, FaGithub, FaGoogle, FaInstagram, FaStar, FaTiktok, FaTrophy, FaUsers, FaWhatsapp } from "react-icons/fa";
 import { FaShield } from "react-icons/fa6";
 
 export const socialMediaLink = [
@@ -151,5 +151,36 @@ export const socialMediaLink = [
       question: "Bagaimana jika akun saya sudah punya skin mahal?",
       answer:
         "Tidak masalah! Justru kami lebih hati-hati dengan akun yang memiliki aset berharga. Akun dengan skin mahal akan ditangani oleh joki profesional kami.",
+    },
+  ];
+
+  export const providers = [
+    {
+      name: "Google",
+      icon: FaGoogle,
+      color:
+        "bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800",
+      description: "Login dengan akun Google",
+    },
+    {
+      name: "GitHub",
+      icon: FaGithub,
+      color:
+        "bg-gradient-to-r from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black",
+      description: "Login dengan akun GitHub",
+    },
+    {
+      name: "Discord",
+      icon: FaDiscord,
+      color:
+        "bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800",
+      description: "Login dengan akun Discord",
+    },
+    {
+      name: "Facebook",
+      icon: FaFacebook,
+      color:
+        "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800",
+      description: "Login dengan akun Facebook",
     },
   ];

@@ -1,19 +1,13 @@
 "use client";
 
 import Footer from "@/components/Footer";
+import { serviceCards } from "@/utils/constant";
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import {
-  FaArrowRight,
-  FaGamepad,
-  FaSignOutAlt,
-  FaStar,
-  FaUsers,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { FaArrowRight, FaSignOutAlt, FaWhatsapp } from "react-icons/fa";
 
 const Dashboard = () => {
   const { data: session, status } = useSession();
@@ -24,30 +18,6 @@ const Dashboard = () => {
       router.push("/sign-in");
     }
   }, [status, router]);
-
-  const serviceCards = [
-    {
-      title: "Joki Eceran",
-      subtitle: "Rank per match",
-      href: "/joki-eceran",
-      gradient: "from-blue-600 to-purple-700",
-      icon: FaGamepad,
-    },
-    {
-      title: "Joki Paketan",
-      subtitle: "Paket hemat",
-      href: "/joki-paketan",
-      gradient: "from-green-600 to-teal-700",
-      icon: FaStar,
-    },
-    {
-      title: "Joki Gendong",
-      subtitle: "Main bareng penjoki",
-      href: "/joki-gendong",
-      gradient: "from-red-600 to-pink-700",
-      icon: FaUsers,
-    },
-  ];
 
   if (session?.user) {
     return (

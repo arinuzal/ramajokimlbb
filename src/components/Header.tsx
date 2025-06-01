@@ -23,7 +23,7 @@ const Header = () => {
   
   const navItems: navItem[] = [
     { name: "Beranda", path: "/" },
-    { name: "Paket Joki", path: "#priceJockey" },
+    { name: "Hubungi Kami", path: "https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20joki%20mlbb" },
     { name: "Masuk", path: "/sign-in" },
   ];
 
