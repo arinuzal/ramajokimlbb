@@ -45,8 +45,8 @@ const Dashboard = () => {
             </div>
           </div>
           <button
-            onClick={() => signOut({ callbackUrl: "/" })}
-            className="flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+            onClick={() => signOut()}
+            className="cursor-pointer flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
           >
             <FaSignOutAlt />
             <span className="font-medium">Logout</span>
