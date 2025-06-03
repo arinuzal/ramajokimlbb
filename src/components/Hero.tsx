@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FaArrowRight, FaPlay, FaWhatsapp } from "react-icons/fa";
 
 const Hero = () => {
+  const IconUsers = serviceCards[2].icon;
+
   return (
     <div>
       {/* Background Image dengan Overlay */}
@@ -64,11 +66,11 @@ const Hero = () => {
               </Link>
 
               <Link
-                href="#priceJockey"
+                href="/all-services"
                 className="group inline-flex items-center justify-center gap-3 bg-transparent border-2 border-white/30 hover:border-amber-400 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 backdrop-blur-sm hover:bg-white/10"
               >
                 <FaPlay className="text-sm" />
-                Lihat Paket
+                Lihat Layanan
               </Link>
             </div>
 
@@ -135,7 +137,8 @@ const Hero = () => {
             >
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
-                {/* <serviceCards[2].icon className="text-amber-300 text-4xl mb-4" /> */}
+                <IconUsers className="text-amber-300 text-3xl mb-3" />
+
                 <span className="text-white font-bold text-2xl lg:text-3xl mb-2">
                   {serviceCards[2].title}
                 </span>
