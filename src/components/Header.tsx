@@ -1,14 +1,30 @@
 "use client";
 
+import { serviceList } from "@/utils/constant";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { FaBars, FaSearch, FaTimes, FaGamepad } from "react-icons/fa";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isSearchQuery, setIsSearchQuery] = useState("");
   const { status } = useSession();
+  const router = useRouter();
+
+  const handleSearch = () => {
+    const found = serviceList.find((item) =>
+      isSearchQuery.toLowerCase().includes(item.keyword.toLowerCase())
+    );
+
+    if (found) {
+      router.push(found.href);
+    } else {
+      alert("Layanan tidak ditemukan!!!");
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,10 +41,7 @@ const Header = () => {
 
   const navItems: navItem[] = [
     { name: "Beranda", path: "/" },
-    {
-      name: "Hubungi Kami",
-      path: "https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20joki%20mlbb",
-    },
+    { name: "Tentang", path: "/about" },
     status === "unauthenticated"
       ? { name: "Masuk", path: "/sign-in" }
       : { name: "Dashboard", path: "/dashboard" },
@@ -76,10 +89,16 @@ const Header = () => {
               <div className="relative">
                 <input
                   className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
+                  value={isSearchQuery}
+                  onChange={(e) => setIsSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   type="text"
                   placeholder="Cari layanan..."
                 />
-                <FaSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-amber-300 transition-colors cursor-pointer" />
+                <FaSearch
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-amber-300 transition-colors cursor-pointer"
+                  onClick={handleSearch}
+                />
               </div>
             </div>
 

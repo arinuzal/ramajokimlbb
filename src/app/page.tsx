@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Testimonials from "@/components/Testimonials";
 import WhyChoose from "@/components/WhyChoose";
-import {} from "react-icons/fa";
 
 const Page = () => {
   return (

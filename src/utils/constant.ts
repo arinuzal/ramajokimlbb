@@ -44,19 +44,29 @@ export const socialMediaLink = [
   },
   {
     name: "Tiktok",
-    path: "https://www.tiktok.com/@arnzl.code",
+    path: "https://www.tiktok.com/@ramajokimlbb",
     icon: FaTiktok,
     color: "bg-gray-800 hover:bg-black",
   },
   {
     name: "Instagram",
-    path: "https://www.instagram.com/arnzlrd",
+    path: "https://www.instagram.com/ramajokimlbb",
     icon: FaInstagram,
     color:
       "bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700",
   },
 ];
 
+interface ServiceList {
+  keyword: string;
+  href: string;
+}
+
+export const serviceList: ServiceList[] = [
+  { keyword: "eceran", href: "/service/joki-eceran" },
+  { keyword: "paket", href: "/service/joki-paketan" },
+  { keyword: "gendong", href: "/service/joki-gendong" },
+];
 
 export const serviceData: ServiceDataRecord = {
   "joki-eceran": {
@@ -70,18 +80,19 @@ export const serviceData: ServiceDataRecord = {
       "Pembayaran fleksibel per match",
       "Bisa request hero tertentu",
       "Proses cepat dan mudah",
-      "Tanpa minimum order",
       "Live update progress",
     ],
     pricing: [
-      { rank: "Warrior - Elite", price: "Rp 2.000/match" },
-      { rank: "Master - Grandmaster", price: "Rp 2.500/match" },
-      { rank: "Epic - Legend", price: "Rp 3.000/match" },
-      { rank: "Legend - Mythic", price: "Rp 5.000/match" },
-      { rank: "Mythic - Mythical Glory", price: "Rp 8.000/match" },
+      { rank: "Master", price: "Rp 2.000/🌟" },
+      { rank: "GrandMaster", price: "Rp 3.000/🌟" },
+      { rank: "Epic", price: "Rp 4.000/🌟" },
+      { rank: "Legend", price: "Rp 5.000/🌟" },
+      { rank: "Mythic", price: "Rp 8.000/🌟" },
+      { rank: "Mythic Honor", price: "Rp 10.000/🌟" },
+      { rank: "Mythic Glory", price: "Rp 12.000/🌟" },
     ],
-    estimatedTime: "1-3 jam per match",
-    guarantee: "Win rate 95% atau gratis rematch",
+    estimatedTime: "10-15 menit per match",
+    guarantee: "100% garansi sampai target rank",
   },
 
   "joki-paketan": {
@@ -96,15 +107,14 @@ export const serviceData: ServiceDataRecord = {
       "Target rank yang jelas",
       "Prioritas pengerjaan",
       "Garansi sampai target",
-      "Bonus skin trial",
     ],
     pricing: [
-      { rank: "Warrior → Elite", price: "Rp 15.000" },
-      { rank: "Elite → Master", price: "Rp 20.000" },
-      { rank: "Master → Grandmaster", price: "Rp 25.000" },
-      { rank: "Grandmaster → Epic", price: "Rp 35.000" },
-      { rank: "Epic → Legend", price: "Rp 50.000" },
-      { rank: "Legend → Mythic", price: "Rp 75.000" },
+      { rank: "Master → Grandmaster", price: "Rp 20.000" },
+      { rank: "Grandmaster → Epic", price: "Rp 45.000" },
+      { rank: "Epic → Legend", price: "Rp 80.000" },
+      { rank: "Legend → Mythic", price: "Rp 120.000" },
+      { rank: "Mythic → Mythic Honor", price: "Rp 200.000" },
+      { rank: "Mythic Honor → Mythic Glory", price: "Rp 250.000" },
     ],
     estimatedTime: "1-3 hari tergantung target",
     guarantee: "100% garansi sampai target rank",
@@ -120,19 +130,18 @@ export const serviceData: ServiceDataRecord = {
     features: [
       "Main bareng dengan joki pro",
       "Belajar gameplay langsung",
-      "Komunikasi via voice chat",
       "Sharing tips dan trik",
       "Pengalaman bermain yang menyenangkan",
     ],
     pricing: [
-      { rank: "Epic - Legend", price: "Rp 4.000/match" },
-      { rank: "Legend - Mythic", price: "Rp 6.000/match" },
-      { rank: "Mythic - Mythical Glory", price: "Rp 10.000/match" },
-      { rank: "Paket 10 Match", price: "Rp 35.000" },
-      { rank: "Paket 20 Match", price: "Rp 65.000" },
+      { rank: "Epic", price: "Rp 6.000/match" },
+      { rank: "Legend", price: "Rp 8.000/match" },
+      { rank: "Mythic", price: "Rp 10.000/match" },
+      { rank: "Mythic Honor", price: "Rp 12.000/match" },
+      { rank: "Mythic Glory", price: "Rp 15.000/match" },
     ],
-    estimatedTime: "2-4 jam per sesi",
-    guarantee: "Fun guarantee atau refund 50%",
+    estimatedTime: "10-20 menit per match",
+    guarantee: "100% garansi sampai target rank",
   },
 };
 
@@ -144,10 +153,12 @@ interface ServiceCard {
   href: string;
 }
 
-export const serviceCards: ServiceCard[] = Object.entries(serviceData).map(([slug, data]) => ({
-  ...data,
-  href: `service/${slug}`
-}));
+export const serviceCards: ServiceCard[] = Object.entries(serviceData).map(
+  ([slug, data]) => ({
+    ...data,
+    href: `service/${slug}`,
+  })
+);
 
 export const features = [
   {

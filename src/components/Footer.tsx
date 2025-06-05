@@ -1,5 +1,6 @@
+import { socialMediaLink } from "@/utils/constant";
 import Link from "next/link";
-import { FaGamepad, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { FaGamepad } from "react-icons/fa";
 import { FaEnvelope, FaPhone } from "react-icons/fa6";
 
 const Footer = () => {
@@ -12,26 +13,9 @@ const Footer = () => {
 
   const links: link[] = [
     { name: "Beranda", path: "/" },
-    { name: "Paket Joki", path: "/priceJockey" },
-    { name: "Login", path: "/sign-in" },
-  ];
-
-  const socialMediaLink = [
-    {
-      name: "WhatsApp",
-      path: "https://wa.me/62895392141031?text=Halo%20kak%2C%20mau%20joki%20mlbb",
-      icon: FaWhatsapp,
-    },
-    {
-      name: "Tiktok",
-      path: "https://www.tiktok.com/@arnzl.code",
-      icon: FaTiktok,
-    },
-    {
-      name: "Instagram",
-      path: "https://www.instagram.com/ramajokimlbb",
-      icon: FaInstagram,
-    },
+    { name: "Tentang", path: "/about" },
+    { name: "Masuk", path: "/sign-in" },
+    { name: "Layanan Joki", path: "/all-services" },
   ];
 
   return (

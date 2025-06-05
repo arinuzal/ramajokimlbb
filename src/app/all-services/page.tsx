@@ -4,7 +4,7 @@ import { FaArrowLeft } from "react-icons/fa";
 
 const allServices = () => {
   return (
-    <div className="p-8">
+    <div className="p-8 bg-gray-900">
       {/* Back Button */}
       <Link
         href="/"
@@ -20,7 +20,7 @@ const allServices = () => {
               Pilih Layanan Kami
             </h2>
             <p className="text-gray-400">
-              Berbagai paket joki sesuai kebutuhan Anda
+              Berbagai layanan joki sesuai kebutuhan Anda
             </p>
           </div>
 
