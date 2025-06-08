@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { faqData } from "@/utils/constant";
 import Link from "next/link";
@@ -9,15 +9,20 @@ import {
   FaChevronUp,
   FaWhatsapp,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const FAQ = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
-    const toggleFAQ = (index: number) => {
+  const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
   };
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
       <div className="text-center mb-16 lg:mb-20">
         <div className="inline-block px-4 py-2 bg-amber-400/20 backdrop-blur-sm rounded-full border border-amber-400/30 mb-6">
           <span className="text-amber-300 font-semibold text-sm">❓ FAQ</span>
@@ -39,7 +44,7 @@ const FAQ = () => {
           >
             <button
               onClick={() => toggleFAQ(index)}
-              className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-700/20 transition-colors duration-300"
+              className="cursor-pointer w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-700/20 transition-colors duration-300"
             >
               <h3 className="text-xl font-semibold text-white pr-4">
                 {faq.question}
@@ -87,7 +92,7 @@ const FAQ = () => {
           </Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 export default FAQ;

@@ -10,6 +10,7 @@ import { FaBars, FaSearch, FaTimes, FaGamepad } from "react-icons/fa";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isShowAlert, setIsShowAlert] = useState(false);
   const [isSearchQuery, setIsSearchQuery] = useState("");
   const { status } = useSession();
   const router = useRouter();
@@ -22,7 +23,8 @@ const Header = () => {
     if (found) {
       router.push(found.href);
     } else {
-      alert("Layanan tidak ditemukan!!!");
+      setIsShowAlert(true);
+      setTimeout(() => setIsShowAlert(false), 3000);
     }
   };
 
@@ -49,6 +51,11 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      {isShowAlert && (
+        <div className="fixed top-25 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-[9999] animate-bounce">
+          Layanan tidak ditemukan! 🧐
+        </div>
+      )}
       <nav
         className={`transition-all duration-300 ${
           isScrolled
@@ -88,12 +95,12 @@ const Header = () => {
             <div className="hidden lg:flex items-center">
               <div className="relative">
                 <input
-                  className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
                   value={isSearchQuery}
                   onChange={(e) => setIsSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   type="text"
                   placeholder="Cari layanan..."
+                  className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
                 />
                 <FaSearch
                   className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-amber-300 transition-colors cursor-pointer"
@@ -124,11 +131,17 @@ const Header = () => {
                 {/* Mobile Search */}
                 <div className="relative mb-6">
                   <input
-                    className="w-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-3 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
+                    value={isSearchQuery}
+                    onChange={(e) => setIsSearchQuery(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                     type="text"
                     placeholder="Cari layanan..."
+                    className="w-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-3 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
                   />
-                  <FaSearch className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <FaSearch
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer"
+                    onClick={handleSearch}
+                  />
                 </div>
 
                 {/* Mobile Navigation Links */}
@@ -136,8 +149,8 @@ const Header = () => {
                   <Link
                     key={item.path}
                     href={item.path}
-                    className="block text-white hover:text-amber-300 transition-colors duration-300 font-medium py-3 px-4 rounded-lg hover:bg-gray-800/30"
                     onClick={() => setIsMenuOpen(false)}
+                    className="block text-white hover:text-amber-300 transition-colors duration-300 font-medium py-3 px-4 rounded-lg hover:bg-gray-800/30"
                   >
                     {item.name}
                   </Link>

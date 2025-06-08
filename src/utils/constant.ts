@@ -44,7 +44,7 @@ export const socialMediaLink = [
   },
   {
     name: "Tiktok",
-    path: "https://www.tiktok.com/@ramajokimlbb",
+    path: "https://www.tiktok.com/@ramjokimlbb",
     icon: FaTiktok,
     color: "bg-gray-800 hover:bg-black",
   },

@@ -155,7 +155,7 @@ const Hero = () => {
           {[
             { number: "500+", label: "Happy Customers" },
             { number: "24/7", label: "Customer Support" },
-            { number: "99%", label: "Success Rate" },
+            { number: "100%", label: "Satisfaction" },
             { number: "2+", label: "Years Experience" },
           ].map((stat, index) => (
             <div key={index} className="text-center">

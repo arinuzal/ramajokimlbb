@@ -1,8 +1,15 @@
+"use client"
+
 import { features } from "@/utils/constant";
+import { motion } from "framer-motion";
 
 const WhyChoose = () => {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
       <div className="text-center mb-16 lg:mb-20">
         <div className="inline-block px-4 py-2 bg-amber-400/20 backdrop-blur-sm rounded-full border border-amber-400/30 mb-6">
           <span className="text-amber-300 font-semibold text-sm">
@@ -46,7 +53,7 @@ const WhyChoose = () => {
           </div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 };
 export default WhyChoose;

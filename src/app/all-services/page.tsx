@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
 
 const allServices = () => {
+  const IconUsers = serviceCards[2].icon;
+
   return (
     <div className="p-8 bg-gray-900">
       {/* Back Button */}
@@ -49,6 +51,7 @@ const allServices = () => {
           >
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+              <IconUsers className="text-amber-300 text-3xl mb-3" />
               <span className="text-white font-bold text-2xl lg:text-3xl mb-2">
                 {serviceCards[2].title}
               </span>
