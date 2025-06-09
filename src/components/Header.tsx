@@ -1,6 +1,8 @@
 "use client";
 
 import { serviceList } from "@/utils/constant";
+import { scaleUpItem } from "@/utils/motionVariants";
+import { motion, AnimatePresence } from "framer-motion";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -44,6 +46,7 @@ const Header = () => {
   const navItems: navItem[] = [
     { name: "Beranda", path: "/" },
     { name: "Tentang", path: "/about" },
+    { name: "Layanan", path: "/all-services" },
     status === "unauthenticated"
       ? { name: "Masuk", path: "/sign-in" }
       : { name: "Dashboard", path: "/dashboard" },
@@ -112,21 +115,44 @@ const Header = () => {
             {/* Mobile Menu Button */}
             <div className="lg:hidden">
               <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="bg-gradient-to-br from-amber-400 to-amber-600 p-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                onClick={() => setIsMenuOpen((isMenuOpen) => !isMenuOpen)}
+                className="cursor-pointer bg-gradient-to-br from-amber-400 to-amber-600 p-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                {isMenuOpen ? (
-                  <FaTimes className="h-5 w-5 text-black" />
-                ) : (
-                  <FaBars className="h-5 w-5 text-black" />
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  {isMenuOpen ? (
+                    <motion.div
+                      key="close"
+                      initial={{ rotate: -90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: 90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <FaTimes className="h-5 w-5 text-black" />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="open"
+                      initial={{ rotate: 90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <FaBars className="h-5 w-5 text-black" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </button>
             </div>
           </div>
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-amber-400/20">
+            <motion.div
+              variants={scaleUpItem}
+              initial="hidden"
+              whileInView="visible"
+              className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-amber-400/20"
+            >
               <div className="px-4 py-6 space-y-4">
                 {/* Mobile Search */}
                 <div className="relative mb-6">
@@ -156,7 +182,7 @@ const Header = () => {
                   </Link>
                 ))}
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       </nav>

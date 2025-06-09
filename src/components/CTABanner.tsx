@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { scaleUpItem } from "@/utils/motionVariants";
 
 const CTABanner = () => {
   return (
@@ -16,7 +20,12 @@ const CTABanner = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
       </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+      <motion.div
+        variants={scaleUpItem}
+        initial="hidden"
+        whileInView="visible"
+        className="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8"
+      >
         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
           Siap Naik <span className="text-amber-300">Rank?</span>
         </h2>
@@ -34,7 +43,7 @@ const CTABanner = () => {
           Mulai Joki Sekarang
           <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
         </Link>
-      </div>
+      </motion.div>
     </div>
   );
 };

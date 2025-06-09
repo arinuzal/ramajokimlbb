@@ -1,7 +1,11 @@
+"use client";
+
 import { serviceCards, socialMediaLink } from "@/utils/constant";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaPlay, FaWhatsapp } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { fadeInUpContainer, slideInItem } from "@/utils/motionVariants";
 
 const Hero = () => {
   const IconUsers = serviceCards[2].icon;
@@ -15,6 +19,7 @@ const Hero = () => {
           alt="MLBB Background"
           width={1920}
           height={1080}
+          priority
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
@@ -22,7 +27,13 @@ const Hero = () => {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <motion.div
+        variants={fadeInUpContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
+      >
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="text-center lg:text-left space-y-8">
@@ -100,7 +111,7 @@ const Hero = () => {
           </div>
 
           {/* Right Column - Service Cards */}
-          <div className="space-y-6">
+          <motion.div variants={slideInItem} className="space-y-6">
             <div className="text-center lg:text-left mb-8">
               <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2">
                 Pilih Layanan Kami
@@ -147,7 +158,7 @@ const Hero = () => {
                 </span>
               </div>
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Stats Section */}
@@ -168,7 +179,7 @@ const Hero = () => {
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">

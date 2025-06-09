@@ -1,4 +1,4 @@
-export default function GlobalLoading() {
+const GlobalLoading = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white animate-pulse">
       <svg
@@ -25,3 +25,4 @@ export default function GlobalLoading() {
     </div>
   );
 }
+export default GlobalLoading

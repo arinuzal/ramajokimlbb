@@ -14,8 +14,8 @@ const Footer = () => {
   const links: link[] = [
     { name: "Beranda", path: "/" },
     { name: "Tentang", path: "/about" },
+    { name: "Layanan", path: "/all-services" },
     { name: "Masuk", path: "/sign-in" },
-    { name: "Layanan Joki", path: "/all-services" },
   ];
 
   return (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaGamepad, FaHome } from "react-icons/fa";
 import { FiMessageCircle } from "react-icons/fi";
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 flex items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
@@ -11,7 +11,7 @@ export default function NotFound() {
           <div className="text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-4">
             404
           </div>
-          <div className="absolute -top-4 -right-4 text-6xl animate-bounce">
+          <div className="absolute -top-0 -right-4 text-6xl animate-bounce">
             🎮
           </div>
           <div className="absolute -bottom-2 -left-4 text-4xl animate-pulse">
@@ -72,3 +72,4 @@ export default function NotFound() {
     </div>
   );
 }
+export default NotFound

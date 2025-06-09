@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
+import { fadeInUpContainer } from "@/utils/motionVariants";
 
 export default function About() {
   return (
@@ -13,12 +14,13 @@ export default function About() {
       <section className="py-25">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            variants={fadeInUpContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
             className="flex flex-col lg:flex-row items-center gap-12"
           >
-            <div className="lg:w-1/2">
+            <div className="lg:w-1/2 w-full max-w-md lg:max-w-none">
               <div className="relative rounded-xl overflow-hidden shadow-2xl aspect-square w-full border-2 border-blue-500 bg-gradient-to-br from-blue-900 to-purple-900">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
@@ -54,16 +56,32 @@ export default function About() {
                     ⭐
                   </motion.div>
                 </div>
+                {/* Corner Decorations */}
+                <div className="absolute bottom-4 left-4">
+                  <motion.div
+                    animate={{
+                      rotate: [0, 180, 360],
+                      scale: [1, 1.2, 1],
+                    }}
+                    transition={{
+                      duration: 6,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="text-xl text-blue-300"
+                  >
+                    ⚡
+                  </motion.div>
+                </div>
               </div>
             </div>
             <div className="lg:w-1/2">
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
+              <div>
                 <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Tentang <span className="text-blue-400">RamaJokiMLBB</span>
+                  Tentang{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                    RamaJokiMLBB
+                  </span>
                 </h1>
                 <p className="text-lg text-gray-300 mb-6 leading-relaxed">
                   Selamat datang di{" "}
@@ -85,32 +103,23 @@ export default function About() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                  <motion.div
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className="bg-gradient-to-br from-green-800 to-green-900 p-6 rounded-lg text-center border border-green-600 shadow-lg"
-                  >
+                  <div className="bg-gradient-to-br from-green-800 to-green-900 p-6 rounded-lg text-center border border-green-600 shadow-lg">
                     <FiTarget className="text-green-300 text-3xl mx-auto mb-3" />
                     <h3 className="text-xl font-bold mb-1 text-white">100%</h3>
                     <p className="text-green-200">Win Rate Tinggi</p>
-                  </motion.div>
-                  <motion.div
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className="bg-gradient-to-br from-purple-800 to-purple-900 p-6 rounded-lg text-center border border-purple-600 shadow-lg"
-                  >
+                  </div>
+                  <div className="bg-gradient-to-br from-purple-800 to-purple-900 p-6 rounded-lg text-center border border-purple-600 shadow-lg">
                     <FiShield className="text-purple-300 text-3xl mx-auto mb-3" />
                     <h3 className="text-xl font-bold mb-1 text-white">100%</h3>
                     <p className="text-purple-200">Akun Aman</p>
-                  </motion.div>
-                  <motion.div
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className="bg-gradient-to-br from-blue-800 to-blue-900 p-6 rounded-lg text-center border border-blue-600 shadow-lg"
-                  >
+                  </div>
+                  <div className="bg-gradient-to-br from-blue-800 to-blue-900 p-6 rounded-lg text-center border border-blue-600 shadow-lg">
                     <FiZap className="text-blue-300 text-3xl mx-auto mb-3" />
                     <h3 className="text-xl font-bold mb-1 text-white">24/7</h3>
                     <p className="text-blue-200">Fast Service</p>
-                  </motion.div>
+                  </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

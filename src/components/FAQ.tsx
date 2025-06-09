@@ -10,6 +10,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { fadeInUpContainer, fadeInUpItem } from "@/utils/motionVariants";
 
 const FAQ = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -19,8 +20,9 @@ const FAQ = () => {
   };
   return (
     <motion.div
-      initial={{ opacity: 0, y: 80 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      variants={fadeInUpContainer}
+      initial="hidden"
+      whileInView="visible"
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
     >
       <div className="text-center mb-16 lg:mb-20">
@@ -38,7 +40,8 @@ const FAQ = () => {
 
       <div className="space-y-4">
         {faqData.map((faq, index) => (
-          <div
+          <motion.div
+            variants={fadeInUpItem}
             key={index}
             className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-700/50 hover:border-amber-400/30 transition-all duration-300 overflow-hidden"
           >
@@ -67,7 +70,7 @@ const FAQ = () => {
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
         ))}
       </div>
 

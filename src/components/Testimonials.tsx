@@ -3,12 +3,14 @@
 import { testimonials } from "@/utils/constant";
 import { FaCheckCircle, FaQuoteLeft, FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { fadeInUpContainer, fadeInUpItem } from "@/utils/motionVariants";
 
 const Testimonials = () => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 80 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      variants={fadeInUpContainer}
+      initial="hidden"
+      whileInView="visible"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
     >
       <div className="text-center mb-16 lg:mb-20">
@@ -27,7 +29,8 @@ const Testimonials = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {testimonials.map((testimonial, index) => (
-          <div
+          <motion.div
+            variants={fadeInUpItem}
             key={index}
             className="group relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm p-8 rounded-2xl border border-gray-700/50 hover:border-amber-400/30 transition-all duration-300 hover:transform hover:scale-105"
           >
@@ -70,7 +73,7 @@ const Testimonials = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </motion.div>

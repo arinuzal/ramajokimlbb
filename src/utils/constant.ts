@@ -73,7 +73,7 @@ export const serviceData: ServiceDataRecord = {
     title: "Joki Eceran",
     subtitle: "Joki per match dengan harga fleksibel",
     description:
-      "Joki eceran adalah layanan joki per match dengan sistem pembayaran per game yang dimainkan. Cocok untuk yang ingin naik rank secara bertahap tanpa komitmen paket besar.",
+      "Joki eceran adalah layanan joki per bintang. Cocok untuk yang ingin naik rank secara bertahap tanpa komitmen paket besar.",
     icon: FaGamepad,
     gradient: "from-blue-500 to-purple-600",
     features: [

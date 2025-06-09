@@ -1,6 +1,10 @@
+"use client";
+
 import { serviceCards } from "@/utils/constant";
 import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { fadeInUpContainer, scaleUpItem } from "@/utils/motionVariants";
 
 const allServices = () => {
   const IconUsers = serviceCards[2].icon;
@@ -15,7 +19,12 @@ const allServices = () => {
         <FaArrowLeft />
         Kembali ke Beranda
       </Link>
-      <div className="flex justify-center items-center">
+      <motion.div
+        variants={fadeInUpContainer}
+        initial="hidden"
+        whileInView="visible"
+        className="flex justify-center items-center"
+      >
         <div className="space-y-6 w-xl">
           <div className="text-center lg:text-left mb-8">
             <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2">
@@ -26,7 +35,10 @@ const allServices = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <motion.div
+            variants={scaleUpItem}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
             {serviceCards.slice(0, 2).map((card) => (
               <Link
                 key={card.href}
@@ -43,25 +55,27 @@ const allServices = () => {
                 </div>
               </Link>
             ))}
-          </div>
+          </motion.div>
 
-          <Link
-            href={serviceCards[2].href}
-            className={`group relative rounded-2xl overflow-hidden aspect-[2/1] bg-gradient-to-br ${serviceCards[2].gradient} hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-2xl block`}
-          >
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
-              <IconUsers className="text-amber-300 text-3xl mb-3" />
-              <span className="text-white font-bold text-2xl lg:text-3xl mb-2">
-                {serviceCards[2].title}
-              </span>
-              <span className="text-gray-300 text-base">
-                {serviceCards[2].subtitle}
-              </span>
-            </div>
-          </Link>
+          <motion.div variants={scaleUpItem} className="pb-8">
+            <Link
+              href={serviceCards[2].href}
+              className={`group relative rounded-2xl overflow-hidden aspect-[2/1] bg-gradient-to-br ${serviceCards[2].gradient} hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-2xl block`}
+            >
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+                <IconUsers className="text-amber-300 text-3xl mb-3" />
+                <span className="text-white font-bold text-2xl lg:text-3xl mb-2">
+                  {serviceCards[2].title}
+                </span>
+                <span className="text-gray-300 text-base">
+                  {serviceCards[2].subtitle}
+                </span>
+              </div>
+            </Link>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
