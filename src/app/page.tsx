@@ -1,8 +1,11 @@
+"use client";
+
 import CTABanner from "@/components/CTABanner";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import ScrollToTop from "@/components/ScrollToTop";
 import Testimonials from "@/components/Testimonials";
 import WhyChoose from "@/components/WhyChoose";
 
@@ -38,6 +41,9 @@ const Page = () => {
         <section className="py-20 lg:py-32 bg-gradient-to-b from-gray-900 to-black">
           <FAQ />
         </section>
+
+        {/* Scroll To Top Section */}
+        <ScrollToTop />
       </main>
       <Footer />
     </div>
