@@ -29,7 +29,7 @@ export const scaleUpItem = {
     opacity: 1,
     scale: 1,
     transition: {
-      duration: 0.4,
+      duration: 1,
     },
   },
 };
