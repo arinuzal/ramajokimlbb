@@ -27,10 +27,14 @@ const WhyChoose = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <motion.div
+        variants={scaleUpItem}
+        initial="hidden"
+        whileInView="visible"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         {features.map((feature, index) => (
-          <motion.div
-            variants={scaleUpItem}
+          <div
             key={index}
             className="group relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm p-8 rounded-2xl border border-gray-700/50 hover:border-amber-400/30 transition-all duration-300 hover:transform hover:scale-105"
           >
@@ -53,9 +57,9 @@ const WhyChoose = () => {
 
             {/* Hover effect background */}
             <div className="absolute inset-0 bg-gradient-to-br from-amber-400/5 to-amber-600/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </motion.div>
+          </div>
         ))}
-      </div>
+      </motion.div>
     </motion.div>
   );
 };
