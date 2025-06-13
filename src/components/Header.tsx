@@ -1,7 +1,6 @@
 "use client";
 
 import { serviceList } from "@/utils/constant";
-import { scaleUpItem } from "@/utils/motionVariants";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -146,44 +145,77 @@ const Header = () => {
           </div>
 
           {/* Mobile Menu */}
-          {isMenuOpen && (
-            <motion.div
-              variants={scaleUpItem}
-              initial="hidden"
-              whileInView="visible"
-              className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-amber-400/20"
-            >
-              <div className="px-4 py-6 space-y-4">
-                {/* Mobile Search */}
-                <div className="relative mb-6">
-                  <input
-                    value={isSearchQuery}
-                    onChange={(e) => setIsSearchQuery(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                    type="text"
-                    placeholder="Cari layanan..."
-                    className="w-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-3 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
-                  />
-                  <FaSearch
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer"
-                    onClick={handleSearch}
-                  />
-                </div>
-
-                {/* Mobile Navigation Links */}
-                {navItems.map((item) => (
-                  <Link
-                    key={item.path}
-                    href={item.path}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block text-white hover:text-amber-300 transition-colors duration-300 font-medium py-3 px-4 rounded-lg hover:bg-gray-800/30"
+          <AnimatePresence>
+            {isMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 30,
+                  duration: 0.3,
+                }}
+                className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-amber-400/20 z-50"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ delay: 0.1, duration: 0.2 }}
+                  className="px-4 py-6 space-y-4"
+                >
+                  {/* Mobile Search */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ delay: 0.15, duration: 0.25 }}
+                    className="relative mb-6"
                   >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-          )}
+                    <input
+                      value={isSearchQuery}
+                      onChange={(e) => setIsSearchQuery(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                      type="text"
+                      placeholder="Cari layanan..."
+                      className="w-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-white px-4 py-3 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 placeholder-gray-400"
+                    />
+                    <FaSearch
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer hover:text-amber-300 transition-colors duration-200"
+                      onClick={handleSearch}
+                    />
+                  </motion.div>
+
+                  {/* Mobile Navigation Links */}
+                  <div className="space-y-2">
+                    {navItems.map((item, index) => (
+                      <motion.div
+                        key={item.path}
+                        initial={{ opacity: 0, x: -30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -30 }}
+                        transition={{
+                          delay: 0.2 + index * 0.05,
+                          duration: 0.25,
+                          ease: "easeOut",
+                        }}
+                      >
+                        <Link
+                          href={item.path}
+                          onClick={() => setIsMenuOpen(false)}
+                          className="block text-white hover:text-amber-300 transition-all duration-300 font-medium py-3 px-4 rounded-lg hover:bg-gray-800/30 hover:scale-105 transform"
+                        >
+                          {item.name}
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </nav>
     </header>

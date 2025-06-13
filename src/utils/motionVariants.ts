@@ -82,3 +82,63 @@ export const slideInItem = {
 };
 
 
+export const faqItemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    scale: 0.95,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      type: "tween",
+    },
+  },
+};
+
+export const chevronIconFAQVariants = {
+  open: {
+    rotate: 180,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94],
+    },
+  },
+  closed: {
+    rotate: 0,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94],
+    },
+  },
+};
+
+export const contentFAQVariants = {
+  hidden: {
+    opacity: 0,
+    height: 0,
+    y: -10,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      when: "afterChildren",
+    },
+  },
+  visible: {
+    opacity: 1,
+    height: "auto",
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      when: "beforeChildren",
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+
