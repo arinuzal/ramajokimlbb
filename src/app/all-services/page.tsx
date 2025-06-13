@@ -4,7 +4,7 @@ import { serviceCards } from "@/utils/constant";
 import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { fadeInUpContainer, scaleUpItem } from "@/utils/motionVariants";
+import { pageTransition, scaleUpItem } from "@/utils/motionVariants";
 
 const allServices = () => {
   const IconUsers = serviceCards[2].icon;
@@ -20,7 +20,7 @@ const allServices = () => {
         Kembali ke Beranda
       </Link>
       <motion.div
-        variants={fadeInUpContainer}
+        variants={pageTransition}
         initial="hidden"
         whileInView="visible"
         className="flex justify-center items-center"

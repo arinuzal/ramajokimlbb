@@ -6,11 +6,87 @@ import { useState } from "react";
 import {
   FaArrowRight,
   FaChevronDown,
-  FaChevronUp,
   FaWhatsapp,
 } from "react-icons/fa";
-import { motion } from "framer-motion";
-import { fadeInUpContainer, fadeInUpItem } from "@/utils/motionVariants";
+import { motion, AnimatePresence } from "framer-motion";
+import { fadeInUpContainer } from "@/utils/motionVariants";
+
+const faqItemVariants = {
+  hidden: { 
+    opacity: 0, 
+    y: 20,
+    scale: 0.95
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      type: "tween"
+    }
+  }
+};
+
+// Animasi untuk chevron icon
+const chevronVariants = {
+  open: {
+    rotate: 180,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94]
+    }
+  },
+  closed: {
+    rotate: 0,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94]
+    }
+  }
+};
+
+// Animasi untuk konten FAQ
+const contentVariants = {
+  hidden: {
+    opacity: 0,
+    height: 0,
+    y: -10,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      when: "afterChildren"
+    }
+  },
+  visible: {
+    opacity: 1,
+    height: "auto",
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      when: "beforeChildren",
+      staggerChildren: 0.1
+    }
+  }
+};
+
+// Animasi untuk teks jawaban
+const answerVariants = {
+  hidden: {
+    opacity: 0,
+    y: 10
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.3,
+      ease: "easeOut"
+    }
+  }
+};
 
 const FAQ = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -39,40 +115,73 @@ const FAQ = () => {
       </div>
 
       <div className="space-y-4">
-        {faqData.map((faq, index) => (
+  {faqData.map((faq, index) => (
+    <motion.div
+      variants={faqItemVariants}
+      initial="hidden"
+      animate="visible"
+      key={index}
+      className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-700/50 overflow-hidden"
+      whileHover={{
+        borderColor: "rgba(251, 191, 36, 0.3)",
+        scale: 1.02,
+        transition: {
+          duration: 0.2,
+          ease: "easeOut"
+        }
+      }}
+      whileTap={{ scale: 0.98 }}
+    >
+      <motion.button
+        onClick={() => toggleFAQ(index)}
+        className="cursor-pointer w-full px-8 py-6 text-left flex items-center justify-between transition-colors duration-300"
+        whileHover={{
+          backgroundColor: "rgba(55, 65, 81, 0.2)"
+        }}
+      >
+        <h3 className="text-xl font-semibold text-white pr-4">
+          {faq.question}
+        </h3>
+        
+        <motion.div 
+          className="flex-shrink-0 bg-amber-400/20 p-2 rounded-full"
+          whileHover={{ 
+            backgroundColor: "rgba(251, 191, 36, 0.3)",
+            scale: 1.1 
+          }}
+        >
           <motion.div
-            variants={fadeInUpItem}
-            key={index}
-            className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-700/50 hover:border-amber-400/30 transition-all duration-300 overflow-hidden"
+            variants={chevronVariants}
+            animate={openFAQ === index ? "open" : "closed"}
           >
-            <button
-              onClick={() => toggleFAQ(index)}
-              className="cursor-pointer w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-700/20 transition-colors duration-300"
-            >
-              <h3 className="text-xl font-semibold text-white pr-4">
-                {faq.question}
-              </h3>
-              <div className="flex-shrink-0 bg-amber-400/20 p-2 rounded-full">
-                {openFAQ === index ? (
-                  <FaChevronUp className="text-amber-300 text-lg" />
-                ) : (
-                  <FaChevronDown className="text-amber-300 text-lg" />
-                )}
-              </div>
-            </button>
-
-            {openFAQ === index && (
-              <div className="px-8 pb-6 border-t border-gray-700/50">
-                <div className="pt-6">
-                  <p className="text-gray-300 text-lg leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              </div>
-            )}
+            <FaChevronDown className="text-amber-300 text-lg" />
           </motion.div>
-        ))}
-      </div>
+        </motion.div>
+      </motion.button>
+
+      <AnimatePresence initial={false}>
+        {openFAQ === index && (
+          <motion.div
+            variants={contentVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            className="overflow-hidden border-t border-gray-700/50"
+          >
+            <motion.div 
+              variants={answerVariants}
+              className="px-8 py-6"
+            >
+              <p className="text-gray-300 text-lg leading-relaxed">
+                {faq.answer}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  ))}
+</div>
 
       {/* Contact CTA */}
       <div className="mt-16 text-center">
