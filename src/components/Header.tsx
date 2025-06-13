@@ -42,14 +42,21 @@ const Header = () => {
     path: string;
   }
 
-  const navItems: navItem[] = [
-    { name: "Beranda", path: "/" },
-    { name: "Tentang", path: "/about" },
-    { name: "Layanan", path: "/all-services" },
-    status === "unauthenticated"
-      ? { name: "Masuk", path: "/sign-in" }
-      : { name: "Dashboard", path: "/dashboard" },
-  ];
+  const getNavItems = (): navItem[] => {
+    const items: navItem[] = [
+      { name: "Beranda", path: "/" },
+      { name: "Tentang", path: "/about" },
+      { name: "Layanan", path: "/all-services" },
+    ];
+
+    if (status === "authenticated") {
+      items.push({ name: "Dashboard", path: "/dashboard" });
+    } else if (status === "unauthenticated") {
+      items.push({ name: "Masuk", path: "/sign-in" });
+    }
+
+    return items;
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
@@ -81,7 +88,7 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-8">
-              {navItems.map((item) => (
+              {getNavItems().map((item) => (
                 <Link
                   key={item.path}
                   href={item.path}
@@ -190,7 +197,7 @@ const Header = () => {
 
                   {/* Mobile Navigation Links */}
                   <div className="space-y-2">
-                    {navItems.map((item, index) => (
+                    {getNavItems().map((item, index) => (
                       <motion.div
                         key={item.path}
                         initial={{ opacity: 0, x: -30 }}
