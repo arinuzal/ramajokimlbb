@@ -1,7 +1,6 @@
 "use client";
 
 import { serviceList } from "@/utils/constant";
-import { fadeInUpContainer } from "@/utils/motionVariants";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -62,11 +61,12 @@ const Header = () => {
   if (status === "loading") return null;
 
   return (
-    <motion.header 
-    variants={fadeInUpContainer}
-    initial="hidden"
-    whileInView="visible"
-    className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <motion.header
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 2 }}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    >
       {isShowAlert && (
         <div className="fixed top-25 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-[9999] animate-bounce">
           Layanan tidak ditemukan! 🧐
